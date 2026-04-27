@@ -1,15 +1,16 @@
 {
   "manifest_version": 3,
   "name": "CTRL Helper",
-  "version": "1.0.0",
-  "description": "CTRL 웹앱에서 치지직과 숲 로그인 쿠키를 한 번에 연결합니다.",
-  "permissions": ["cookies"],
+  "version": "1.1.0",
+  "description": "CTRL 웹앱에서 치지직/숲 쿠키 연결과 SOOP 채팅/별풍선 수집을 지원합니다.",
+  "permissions": ["cookies", "storage"],
   "host_permissions": [
     "https://*.naver.com/*",
     "https://chzzk.naver.com/*",
     "https://*.sooplive.com/*",
     "https://*.afreecatv.com/*",
-    "https://ctrl-stream.web.app/*"
+    "https://ctrl-stream.web.app/*",
+    "https://ctrl-aceb6-default-rtdb.asia-southeast1.firebasedatabase.app/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -19,6 +20,23 @@
       "matches": ["https://ctrl-stream.web.app/*"],
       "js": ["content.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://play.sooplive.com/*",
+        "https://play.sooplive.co.kr/*"
+      ],
+      "js": ["soop-content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["soop-injected.js"],
+      "matches": [
+        "https://play.sooplive.com/*",
+        "https://play.sooplive.co.kr/*"
+      ]
     }
   ]
 }
