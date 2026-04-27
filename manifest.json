@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "CTRL Helper",
+  "version": "1.0.0",
+  "description": "CTRL 웹앱에서 치지직과 숲 로그인 쿠키를 한 번에 연결합니다.",
+  "permissions": ["cookies"],
+  "host_permissions": [
+    "https://*.naver.com/*",
+    "https://chzzk.naver.com/*",
+    "https://*.sooplive.com/*",
+    "https://ctrl-stream.web.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://ctrl-stream.web.app/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
