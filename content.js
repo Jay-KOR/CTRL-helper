@@ -23,12 +23,13 @@ window.addEventListener('message', event => {
       return
     }
 
-    window.postMessage({
+    const payload = {
       type: 'CTRL_HELPER_COOKIES',
-      chzzk: response?.chzzk || null,
-      soop: response?.soop || null,
       error: response?.error || '',
       silent: Boolean(event.data.silent)
-    }, window.location.origin)
+    }
+    if (Object.prototype.hasOwnProperty.call(response || {}, 'chzzk')) payload.chzzk = response.chzzk || null
+    if (Object.prototype.hasOwnProperty.call(response || {}, 'soop')) payload.soop = response.soop || null
+    window.postMessage(payload, window.location.origin)
   })
 })

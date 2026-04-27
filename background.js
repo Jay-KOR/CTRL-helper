@@ -5,16 +5,18 @@ const COOKIE_SOURCES = {
       'https://nid.naver.com/',
       'https://chzzk.naver.com/'
     ],
-    domainSuffix: 'naver.com',
+    domainSuffixes: ['naver.com'],
     names: ['NID_AUT', 'NID_SES']
   },
   soop: {
     urls: [
       'https://www.sooplive.com/',
       'https://login.sooplive.co.kr/',
-      'https://live.sooplive.com/'
+      'https://live.sooplive.com/',
+      'https://www.afreecatv.com/',
+      'https://login.afreecatv.com/'
     ],
-    domainSuffix: 'sooplive.com',
+    domainSuffixes: ['sooplive.com', 'afreecatv.com'],
     names: ['AuthTicket']
   }
 }
@@ -40,7 +42,7 @@ async function getCookieValue(source, name) {
   const cookies = await cookiesGetAll({ name })
   const matched = cookies.find(cookie => {
     const domain = (cookie.domain || '').replace(/^\./, '')
-    return domain === source.domainSuffix || domain.endsWith(`.${source.domainSuffix}`)
+    return source.domainSuffixes.some(suffix => domain === suffix || domain.endsWith(`.${suffix}`))
   })
   return matched?.value || ''
 }

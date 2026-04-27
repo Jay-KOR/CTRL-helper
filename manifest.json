@@ -8,6 +8,7 @@
     "https://*.naver.com/*",
     "https://chzzk.naver.com/*",
     "https://*.sooplive.com/*",
+    "https://*.afreecatv.com/*",
     "https://ctrl-stream.web.app/*"
   ],
   "background": {
